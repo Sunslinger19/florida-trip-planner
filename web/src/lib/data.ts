@@ -1,0 +1,18 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import type { Catalog, Waits, Weather } from "./types";
+
+// Data lives at the repo root (../data), written by worker/weather.py.
+const DATA = path.join(process.cwd(), "..", "data");
+
+async function load<T>(file: string, fallback: T): Promise<T> {
+  try {
+    return JSON.parse(await readFile(path.join(DATA, file), "utf8")) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+export const loadCatalog = () => load<Catalog>("venues.json", { parks: [], golf: [], resorts: {}, addons: { jacksonville: [] } });
+export const loadWeather = () => load<Weather>("weather/latest.json", { generated: "never", source: "none", venues: {} });
+export const loadWaits = () => load<Waits>("waits/latest.json", { generated: "never", source: "none", parks: {} });

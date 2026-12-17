@@ -49,3 +49,9 @@ export type Block = {
 };
 
 export type DayPlan = { date: string; source: "forecast" | "typical"; blocks: Block[] };
+
+export type Waits = {
+  generated: string;
+  source: string;
+  parks: Record<string, { name: string; wait: number | null; open: boolean }[]>;
+};
