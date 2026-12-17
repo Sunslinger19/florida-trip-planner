@@ -1,0 +1,16 @@
+.main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; font-family: system-ui, sans-serif; }
+.sub { color: #666; font-size: 14px; }
+.form { display: grid; gap: 12px; margin: 24px 0; }
+.form label, .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.form fieldset { border: 1px solid #ddd; border-radius: 8px; padding: 8px 12px; display: grid; gap: 6px; }
+.age { width: 56px; }
+.check { font-size: 15px; }
+.tier, .tag { font-size: 11px; color: #777; border: 1px solid #ccc; border-radius: 4px; padding: 0 4px; }
+.plan { display: grid; gap: 12px; }
+.day { border: 1px solid #e3e3e3; border-radius: 10px; padding: 12px 14px; }
+.day h2 { font-size: 17px; margin: 0 0 8px; }
+.block { display: grid; grid-template-columns: 110px 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid #f0f0f0; }
+.when { color: #555; font-variant-numeric: tabular-nums; }
+.meta { font-size: 13px; color: #555; }
+.note { font-size: 13px; color: #b45309; }
+@media (prefers-color-scheme: dark) { .sub, .meta, .when { color: #aaa; } .day, .block { border-color: #333; } }
