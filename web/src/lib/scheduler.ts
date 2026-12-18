@@ -4,13 +4,13 @@ const TZ = "America/New_York";
 // Typical mid-January Orlando (approximate climate normals); used past the forecast horizon.
 const TYPICAL_JAN = { lowF: 50, highF: 72, storm: 10 };
 
-const COMFORT: Record<Tolerance, { coldMin: number; heatMax: number }> = {
+export const COMFORT: Record<Tolerance, { coldMin: number; heatMax: number }> = {
   low: { coldMin: 60, heatMax: 82 },
   medium: { coldMin: 55, heatMax: 88 },
   high: { coldMin: 45, heatMax: 95 },
 };
 
-function localParts(utc: string): { date: string; hour: number } {
+export function localParts(utc: string): { date: string; hour: number } {
   const d = new Date(utc.replace("Z", ":00Z"));
   const f = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" });
   const p = Object.fromEntries(f.formatToParts(d).map((x) => [x.type, x.value]));
@@ -18,7 +18,7 @@ function localParts(utc: string): { date: string; hour: number } {
 }
 
 /** Hours for one venue on one local date, indexed by local hour. */
-function dayHours(w: Weather, venue: string, date: string): Map<number, Hour> {
+export function dayHours(w: Weather, venue: string, date: string): Map<number, Hour> {
   const m = new Map<number, Hour>();
   for (const h of w.venues[venue]?.hours ?? []) {
     const lp = localParts(h.t);
@@ -27,7 +27,7 @@ function dayHours(w: Weather, venue: string, date: string): Map<number, Hour> {
   return m;
 }
 
-function typicalFeels(hour: number): number {
+export function typicalFeels(hour: number): number {
   // Simple diurnal curve: low near 7 AM, high near 3 PM.
   const x = Math.cos(((hour - 15) / 24) * 2 * Math.PI);
   return Math.round(TYPICAL_JAN.lowF + ((x + 1) / 2) * (TYPICAL_JAN.highF - TYPICAL_JAN.lowF));
@@ -71,7 +71,11 @@ function stormNotes(hours: Map<number, Hour>, from: number, to: number): string[
   return [`Storm risk ${fmt(risky[0])}–${fmt(risky[risky.length - 1] + 1)}: plan indoor rides or a break`];
 }
 
-export function buildPlan(input: TripInput, w: Weather, cat: Catalog): DayPlan[] {
+/**
+ * Build the plan. `now` (local date and hour) makes it live: past days get no new blocks,
+ * and only today's remaining hours are scheduled.
+ */
+export function buildPlan(input: TripInput, w: Weather, cat: Catalog, now?: { date: string; hour: number } | null): DayPlan[] {
   const days = dates(input.start, input.end);
   const anyVenue = Object.keys(w.venues)[0];
   const plans: DayPlan[] = days.map((date) => ({
@@ -79,7 +83,9 @@ export function buildPlan(input: TripInput, w: Weather, cat: Catalog): DayPlan[]
     source: anyVenue && dayHours(w, anyVenue, date).size >= 12 ? "forecast" : "typical",
     blocks: [],
   }));
-  const free = new Set(days);
+  const free = new Set(days.filter((d) => !now || d >= now.date));
+  // Earliest hour a block can start on a given day: today only from the next hour on.
+  const earliest = (date: string) => (now && date === now.date ? now.hour + 1 : 0);
   const name = (id: string) => [...cat.parks, ...cat.golf].find((v) => v.id === id)?.name ?? id;
 
   // 1. Jacksonville add-on: game day is a fixed anchor.
@@ -109,7 +115,7 @@ export function buildPlan(input: TripInput, w: Weather, cat: Catalog): DayPlan[]
     let best: { date: string; start: number; s: ReturnType<typeof scoreBlock> } | null = null;
     for (const date of free) {
       const hrs = dayHours(w, course, date);
-      for (const start of [7, 8, 9]) {
+      for (const start of [7, 8, 9].filter((h) => h >= earliest(date))) {
         const s = scoreBlock(hrs, start, start + 5, input, 2);
         if (!best || s.score < best.s.score) best = { date, start, s };
       }
@@ -132,28 +138,35 @@ export function buildPlan(input: TripInput, w: Weather, cat: Catalog): DayPlan[]
   for (const park of input.parks) {
     let best: { date: string; s: ReturnType<typeof scoreBlock> } | null = null;
     for (const date of free) {
-      const s = scoreBlock(dayHours(w, park, date), 9, 21, input, 1);
-      if (!best || s.score < best.s.score) best = { date, s };
+      if (earliest(date) > 13) continue; // too late today for a park day
+      const from = Math.max(9, earliest(date));
+      // Score per hour so a shortened day today is not favored just for being short.
+      const s = scoreBlock(dayHours(w, park, date), from, 21, input, 1);
+      const perHour = { ...s, score: s.score / (21 - from) };
+      if (!best || perHour.score < best.s.score) best = { date, s: perHour };
     }
     if (!best) break;
+    const from = Math.max(9, earliest(best.date));
     plans.find((p) => p.date === best!.date)!.blocks.push({
       venue: park,
       label: name(park),
-      startHour: 9,
+      startHour: from,
       endHour: 21,
       feels: best.s.feels,
       stormPeak: best.s.stormPeak,
-      notes: stormNotes(dayHours(w, park, best.date), 9, 21),
+      notes: stormNotes(dayHours(w, park, best.date), from, 21),
     });
     free.delete(best.date);
   }
 
   // 4. Leftover days.
   for (const date of free) {
+    const from = Math.max(11, earliest(date));
+    if (from >= 21) continue;
     plans.find((p) => p.date === date)!.blocks.push({
       venue: "ds",
       label: "Open day: Disney Springs, spa, or pool",
-      startHour: 11,
+      startHour: from,
       endHour: 21,
       feels: null,
       stormPeak: null,

@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import DayView from "./DayView";
+import { encodeTrip } from "@/lib/share";
+import { localParts } from "@/lib/scheduler";
 import { buildPlan } from "@/lib/scheduler";
-import type { Catalog, Tolerance, TripInput, Weather } from "@/lib/types";
+import type { Catalog, Tolerance, TripInput, Waits, Weather } from "@/lib/types";
 import s from "./page.module.css";
 
 const KEY = "ftp.trip.v1";
@@ -24,21 +28,42 @@ const fmtHour = (h: number) => `${((h + 11) % 12) + 1} ${h < 12 ? "AM" : "PM"}`;
 const fmtDate = (d: string) =>
   new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
 
-export default function Planner({ catalog, weather }: { catalog: Catalog; weather: Weather }) {
-  const [trip, setTrip] = useState<TripInput>(DEFAULT);
+const REFRESH_MIN = 15;
+
+export default function Planner({ catalog, weather, waits, shared }: { catalog: Catalog; weather: Weather; waits: Waits; shared?: TripInput }) {
+  const [trip, setTrip] = useState<TripInput>(shared ? { ...DEFAULT, ...shared } : DEFAULT);
   const [loaded, setLoaded] = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
+  const [now, setNow] = useState<{ date: string; hour: number } | null>(null);
+  const [copied, setCopied] = useState(false);
+  const router = useRouter();
+
+  // Live mode: refetch weather from the server and replan every 15 minutes.
+  useEffect(() => {
+    const tick = () => setNow(localParts(new Date().toISOString().slice(0, 13) + ":00Z"));
+    tick();
+    const id = setInterval(() => { tick(); router.refresh(); }, REFRESH_MIN * 60_000);
+    return () => clearInterval(id);
+  }, [router]);
 
   useEffect(() => {
+    if (shared) return;
     const saved = localStorage.getItem(KEY);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from localStorage
     if (saved) setTrip({ ...DEFAULT, ...JSON.parse(saved) });
     setLoaded(true);
-  }, []);
+  }, [shared]);
   useEffect(() => {
-    if (loaded) localStorage.setItem(KEY, JSON.stringify(trip));
-  }, [trip, loaded]);
+    if (loaded && !shared) localStorage.setItem(KEY, JSON.stringify(trip));
+  }, [trip, loaded, shared]);
 
-  const plan = useMemo(() => buildPlan(trip, weather, catalog), [trip, weather, catalog]);
+  const share = async () => {
+    await navigator.clipboard.writeText(`${location.origin}/share?t=${encodeTrip(trip)}`);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  const plan = useMemo(() => buildPlan(trip, weather, catalog, now), [trip, weather, catalog, now]);
   const set = <K extends keyof TripInput>(k: K, v: TripInput[K]) => setTrip((t) => ({ ...t, [k]: v }));
   const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
   const resorts = Object.entries(catalog.resorts).filter(([k, v]) => !k.startsWith("_") && Array.isArray(v)) as [string, string[]][];
@@ -50,7 +75,13 @@ export default function Planner({ catalog, weather }: { catalog: Catalog; weathe
         Weather from {weather.source}, updated {weather.generated}. Days past the forecast range use typical mid-January conditions.
       </p>
 
-      <section className={s.form}>
+      {shared ? (
+        <p className={s.sub}>Read-only view of a shared trip. Refreshes with new weather every {REFRESH_MIN} minutes.</p>
+      ) : (
+        <button className={s.toggle} onClick={share}>{copied ? "Link copied" : "Copy read-only share link"}</button>
+      )}
+
+      {!shared && <section className={s.form}>
         <label>Arrive <input type="date" value={trip.start} onChange={(e) => set("start", e.target.value)} /></label>
         <label>Leave <input type="date" value={trip.end} onChange={(e) => set("end", e.target.value)} /></label>
         <label>
@@ -113,22 +144,38 @@ export default function Planner({ catalog, weather }: { catalog: Catalog; weathe
               onChange={(e) => set("jacksonville", { ...trip.jacksonville, gameDate: e.target.value })} /></label>
           )}
         </fieldset>
-      </section>
+      </section>}
 
       <section className={s.plan}>
         {plan.map((d) => (
           <article key={d.date} className={s.day}>
-            <h2>{fmtDate(d.date)} <span className={s.tag}>{d.source === "forecast" ? "forecast" : "typical"}</span></h2>
-            {d.blocks.map((b, i) => (
+            <h2>
+              {fmtDate(d.date)} <span className={s.tag}>{d.source === "forecast" ? "forecast" : "typical"}</span>
+              {now?.date === d.date && <span className={s.live}> · today, live</span>}
+            </h2>
+            {d.blocks.filter((b) => b.endHour > b.startHour).map((b, i) => (
               <div key={i} className={s.block}>
                 <div className={s.when}>{fmtHour(b.startHour)}–{fmtHour(b.endHour)}</div>
                 <div>
                   <strong>{b.label}</strong>
                   {b.feels && <div className={s.meta}>Feels like {b.feels[0]}–{b.feels[1]}°F · storm risk {b.stormPeak}%</div>}
                   {b.notes.map((n) => <div key={n} className={s.note}>{n}</div>)}
+                  {now?.date === d.date && waits.parks[b.venue]?.length ? (
+                    <div className={s.meta}>
+                      Longest waits now:{" "}
+                      {waits.parks[b.venue].filter((r) => r.open && r.wait).slice(0, 3).map((r) => `${r.name} ${r.wait} min`).join(" · ")}
+                      <span className={s.attrib}> (Powered by Queue-Times.com)</span>
+                    </div>
+                  ) : null}
                 </div>
               </div>
             ))}
+            <button className={s.toggle} onClick={() => setOpen(open === d.date ? null : d.date)}>
+              {open === d.date || now?.date === d.date ? "Hide hours" : "Hour by hour"}
+            </button>
+            {(open === d.date || (open === null && now?.date === d.date)) && (
+              <DayView day={d} trip={trip} weather={weather} nowHour={now?.date === d.date ? now.hour : null} />
+            )}
           </article>
         ))}
       </section>

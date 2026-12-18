@@ -14,3 +14,13 @@
 .meta { font-size: 13px; color: #555; }
 .note { font-size: 13px; color: #b45309; }
 @media (prefers-color-scheme: dark) { .sub, .meta, .when { color: #aaa; } .day, .block { border-color: #333; } }
+.dayview { margin-top: 8px; }
+.dayview h3 { font-size: 15px; margin: 8px 0 4px; }
+.hours { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.hours th, .hours td { text-align: left; padding: 3px 6px; border-bottom: 1px solid #eee; }
+.hours .now { background: #dbeafe; font-weight: 600; }
+.hours .risk { background: #fef3c7; }
+.toggle { font-size: 13px; background: none; border: 1px solid #ccc; border-radius: 6px; padding: 2px 8px; cursor: pointer; margin-top: 6px; }
+.live { font-size: 13px; color: #15803d; }
+@media (prefers-color-scheme: dark) { .hours .now { background: #1e3a8a; } .hours .risk { background: #78350f; } }
+.attrib { font-size: 11px; color: #888; }
