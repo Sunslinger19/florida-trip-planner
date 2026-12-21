@@ -3,10 +3,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import DayView from "./DayView";
+import GolfLink from "./GolfLink";
+import GolfTab from "./GolfTab";
 import { encodeTrip } from "@/lib/share";
 import { localParts } from "@/lib/scheduler";
 import { buildPlan } from "@/lib/scheduler";
-import type { Catalog, Tolerance, TripInput, Waits, Weather } from "@/lib/types";
+import { guestsOnly } from "@/lib/types";
+import type { Catalog, GolfExtras, GolfReviews, Tolerance, TripInput, Waits, Weather } from "@/lib/types";
 import s from "./page.module.css";
 
 const KEY = "ftp.trip.v1";
@@ -30,7 +33,8 @@ const fmtDate = (d: string) =>
 
 const REFRESH_MIN = 15;
 
-export default function Planner({ catalog, weather, waits, shared }: { catalog: Catalog; weather: Weather; waits: Waits; shared?: TripInput }) {
+export default function Planner({ catalog, weather, waits, reviews, extras, shared }: { catalog: Catalog; weather: Weather; waits: Waits; reviews: GolfReviews; extras: GolfExtras; shared?: TripInput }) {
+  const [tab, setTab] = useState<"plan" | "golf">("plan");
   const [trip, setTrip] = useState<TripInput>(shared ? { ...DEFAULT, ...shared } : DEFAULT);
   const [loaded, setLoaded] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
@@ -81,7 +85,14 @@ export default function Planner({ catalog, weather, waits, shared }: { catalog: 
         <button className={s.toggle} onClick={share}>{copied ? "Link copied" : "Copy read-only share link"}</button>
       )}
 
-      {!shared && <section className={s.form}>
+      <nav className={s.tabs}>
+        <button className={tab === "plan" ? s.active : undefined} onClick={() => setTab("plan")}>Plan</button>
+        <button className={tab === "golf" ? s.active : undefined} onClick={() => setTab("golf")}>Golf</button>
+      </nav>
+
+      {tab === "golf" && <GolfTab catalog={catalog} reviews={reviews} extras={extras} trip={trip} weather={weather} />}
+
+      {tab === "plan" && !shared && <section className={s.form}>
         <label>Arrive <input type="date" value={trip.start} onChange={(e) => set("start", e.target.value)} /></label>
         <label>Leave <input type="date" value={trip.end} onChange={(e) => set("end", e.target.value)} /></label>
         <label>
@@ -129,7 +140,8 @@ export default function Planner({ catalog, weather, waits, shared }: { catalog: 
           {catalog.golf.map((g) => (
             <label key={g.id} className={s.check}>
               <input type="checkbox" checked={trip.golfCourses.includes(g.id)} onChange={() => set("golfCourses", toggle(trip.golfCourses, g.id))} />{" "}
-              {g.name} <span className={s.tier}>{g.tier}</span>
+              <GolfLink course={g} /> <span className={s.tier}>{g.tier}</span>
+              {guestsOnly(extras.courses[g.id]) && <span className={s.warnTag}>guests only</span>}
             </label>
           ))}
         </fieldset>
@@ -146,7 +158,7 @@ export default function Planner({ catalog, weather, waits, shared }: { catalog: 
         </fieldset>
       </section>}
 
-      <section className={s.plan}>
+      {tab === "plan" && <section className={s.plan}>
         {plan.map((d) => (
           <article key={d.date} className={s.day}>
             <h2>
@@ -157,9 +169,14 @@ export default function Planner({ catalog, weather, waits, shared }: { catalog: 
               <div key={i} className={s.block}>
                 <div className={s.when}>{fmtHour(b.startHour)}–{fmtHour(b.endHour)}</div>
                 <div>
-                  <strong>{b.label}</strong>
+                  <strong>
+                    {catalog.golf.some((g) => g.id === b.venue)
+                      ? <>Golf: <GolfLink course={catalog.golf.find((g) => g.id === b.venue)!} /></>
+                      : b.label}
+                  </strong>
                   {b.feels && <div className={s.meta}>Feels like {b.feels[0]}–{b.feels[1]}°F · storm risk {b.stormPeak}%</div>}
                   {b.notes.map((n) => <div key={n} className={s.note}>{n}</div>)}
+                  {guestsOnly(extras.courses[b.venue]) && <div className={s.note}>Access: {extras.courses[b.venue].access}</div>}
                   {now?.date === d.date && waits.parks[b.venue]?.length ? (
                     <div className={s.meta}>
                       Longest waits now:{" "}
@@ -178,7 +195,7 @@ export default function Planner({ catalog, weather, waits, shared }: { catalog: 
             )}
           </article>
         ))}
-      </section>
+      </section>}
     </main>
   );
 }

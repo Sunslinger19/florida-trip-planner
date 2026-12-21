@@ -24,3 +24,27 @@
 .live { font-size: 13px; color: #15803d; }
 @media (prefers-color-scheme: dark) { .hours .now { background: #1e3a8a; } .hours .risk { background: #78350f; } }
 .attrib { font-size: 11px; color: #888; }
+.tabs { display: flex; gap: 4px; margin: 16px 0 0; border-bottom: 1px solid #ddd; }
+.tabs button { background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 14px; font-size: 15px; cursor: pointer; color: inherit; }
+.tabs .active { border-bottom-color: #2563eb; font-weight: 600; }
+.linkwrap { position: relative; display: inline-block; }
+.golflink { color: #2563eb; text-decoration: underline dotted; }
+.card { position: absolute; z-index: 10; left: 0; top: 100%; margin-top: 6px; width: 260px; background: #fff; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.15); overflow: hidden; display: flex; flex-direction: column; }
+.thumb { width: 100%; height: 140px; object-fit: cover; display: block; }
+.thumbEmpty { height: 70px; display: flex; align-items: center; justify-content: center; color: #888; font-size: 12px; background: #f4f4f5; }
+.cardTitle { font-size: 13px; font-weight: 600; padding: 8px 10px 0; }
+.cardDomain { font-size: 12px; color: #666; padding: 2px 10px 8px; }
+.golftab { display: grid; gap: 12px; margin-top: 16px; }
+.golftab label { display: flex; gap: 8px; align-items: center; }
+.score { font-size: 15px; }
+.proscons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.proscons h3 { font-size: 14px; margin: 4px 0; }
+.proscons ul { margin: 0; padding-left: 18px; font-size: 14px; }
+@media (max-width: 520px) { .proscons { grid-template-columns: 1fr; } }
+@media (prefers-color-scheme: dark) { .card { background: #18181b; border-color: #333; } .thumbEmpty { background: #27272a; } .golflink { color: #60a5fa; } }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 14px; margin: 8px 0; }
+.facts dt { color: #666; }
+.facts dd { margin: 0; }
+.warn { color: #b45309; font-weight: 600; }
+.warnTag { font-size: 11px; color: #b45309; border: 1px solid #f59e0b; border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+.takeaways { margin: 0; padding-left: 18px; font-size: 14px; }
