@@ -1,0 +1,61 @@
+{
+  "_note": "Researched 2026-12-20/21. Ticket and lodging figures are projections from the listed sources, not quotes. Confirm before buying.",
+  "status": {
+    "record": "10-4",
+    "summary": "Jaguars clinched the AFC South and sit as the AFC's No. 3 seed, so they host a Wild Card game.",
+    "as_of": "2026-12-20",
+    "source": "https://bleacherreport.com/articles/25545802-updated-2026-27-nfl-playoffs-bracket-picture-and-standings-after-lawrence-jaguars-clinch-afc-south"
+  },
+  "stadium": {
+    "name": "EverBank Stadium",
+    "capacity_2026": 42507,
+    "capacity_note": "Renovation takes about 27,600 seats offline, including the whole 400 level, so playoff tickets are much scarcer than last year's ~70,000-seat Wild Card.",
+    "source": "https://www.jaguars.com/news/jaguars-provide-2026-stadium-and-ticketing-updates"
+  },
+  "games": [
+    {"id": "wildcard", "name": "AFC Wild Card", "dates": ["2027-01-16", "2027-01-17", "2027-01-18"], "default_date": "2027-01-17", "hosted": "Yes: Jaguars host as the No. 3 seed", "get_in_usd": 393, "multiplier": 1.0},
+    {"id": "divisional", "name": "AFC Divisional", "dates": ["2027-01-23", "2027-01-24"], "default_date": "2027-01-24", "hosted": "Only if they win and face a lower seed", "get_in_usd": 676, "multiplier": 1.72}
+  ],
+  "schedule_source": "https://fbschedules.com/nfl-playoff-schedule/",
+  "ticket_source": "https://www.vividseats.com/jaguars-playoff-tickets--sports-nfl-football/custom/222",
+  "seats": [
+    {"id": "sro", "name": "Standing room", "blurb": "Cheapest way in. Roam the concourse, catch the energy.", "wildcard_usd": [393, 480]},
+    {"id": "corner", "name": "200-level corner", "blurb": "Elevated view, still loud. The value seat.", "wildcard_usd": [450, 650]},
+    {"id": "lower", "name": "Lower bowl sideline", "blurb": "Close enough to hear the pads.", "wildcard_usd": [700, 1200]},
+    {"id": "club", "name": "Club seats", "blurb": "Padded seats, indoor lounge, included food.", "wildcard_usd": [1200, 2000]}
+  ],
+  "seat_note": "Last January's Wild Card (70k seats): standing room ~$248, upper level ~$170, field seats over $1,400 (News4JAX, 2026-01-07). With 40% fewer seats this year, the projections start from today's $393 get-in.",
+  "stays": [
+    {"id": "sports", "name": "Downtown / Sports District", "vibe": "Walk to the gates, stumble home.", "drive_min": 5, "adr_3br": 260, "airbnb_query": "Downtown-Jacksonville--Jacksonville--FL", "best_for": ["tailgate", "barcrawl"]},
+    {"id": "sanmarco", "name": "San Marco", "vibe": "Historic square, great dinner spots, 10 min Uber.", "drive_min": 10, "adr_3br": 240, "airbnb_query": "San-Marco--Jacksonville--FL", "best_for": ["chill", "barcrawl"]},
+    {"id": "riverside", "name": "Riverside / Five Points", "vibe": "Craft beer and bars, the local favorite.", "drive_min": 12, "adr_3br": 230, "airbnb_query": "Riverside--Jacksonville--FL", "best_for": ["barcrawl", "tailgate"]},
+    {"id": "beach", "name": "Jacksonville Beach", "vibe": "Ocean sunrise the morning after. 30 min to the game.", "drive_min": 30, "adr_3br": 280, "airbnb_query": "Jacksonville-Beach--FL", "best_for": ["chill"]}
+  ],
+  "stay_note": "City 3-bedroom average is $227/night (Airroi, 12 months to Nov 2026); Jacksonville Beach averages $278 (AirDNA). Playoff weekend demand adds an estimated 30-50%.",
+  "stay_sources": ["https://airroi.com/airbnb-data/united-states/florida/jacksonville", "https://www.airdna.co/vacation-rental-data/app/us/florida/jacksonville-beach/revenue"],
+  "arrival": [
+    {"id": "tailgate", "name": "Park and tailgate", "cost_usd_per_car": [40, 50], "detail": "Lots open 4 hours before kickoff; tailgate at your space only, ends at kickoff. Buy a mobile pass ahead (ParkWhiz, SpotHero)."},
+    {"id": "rivertaxi", "name": "St. Johns River Taxi", "cost_usd_per_person": null, "detail": "Boat from the Northbank or Southbank, about a 5-minute walk to the gates. The best entrance in the NFL."},
+    {"id": "xpress", "name": "JTA Gameday Xpress", "cost_usd_per_person": [10, 10], "detail": "$10 round trip from downtown (Kings Ave garage); buy in the MyJTA app. Starts 2 hours before kickoff."},
+    {"id": "rideshare", "name": "Rideshare", "cost_usd_per_car": [25, 60], "detail": "Post-game pickup on Beaver St near Lot Z. Expect surge pricing after the game."}
+  ],
+  "arrival_source": "https://www.arenacapacity.com/everbank-stadium-parking/",
+  "pregame": [
+    {"name": "Intuition Ale Works", "where": "929 E. Bay St.", "why": "Brewery with a rooftop bar, steps from the stadium.", "vibes": ["barcrawl", "chill"]},
+    {"name": "Bold City Brewery and Grill", "where": "109 E. Bay St.", "why": "Local beer; get the pretzels.", "vibes": ["barcrawl"]},
+    {"name": "Tailgate Bar and Grill", "where": "441 Haines St.", "why": "30-year game-day institution with early parking.", "vibes": ["tailgate", "barcrawl"]},
+    {"name": "Manifest Distilling", "where": "960 E. Forsyth St.", "why": "Sports District distillery; cocktails before the walk over.", "vibes": ["chill", "barcrawl"]},
+    {"name": "Ruby Beach Brewing", "where": "228 E. Forsyth St.", "why": "Outdoor patio, slushies, usually a food truck.", "vibes": ["chill", "barcrawl"]},
+    {"name": "That Bar at the Arena", "where": "234 A. P. Randolph Blvd.", "why": "Closest full bar to the gates.", "vibes": ["tailgate"]}
+  ],
+  "pregame_source": "https://dtjax.com/blog/jaguars-game-days-in-downtown-jacksonville/",
+  "drive": {"from": "Walt Disney World", "miles": 145, "hours": [2.25, 2.75], "route": "I-4 East to I-95 North", "gas_usd_round_trip": [45, 60]},
+  "typical_jan_weather": {"high_f": 65, "low_f": 43, "note": "Approximate January normals for Jacksonville; a 1 PM kickoff is usually 60s, a night game drops into the 40s."},
+  "tips": [
+    "Capacity is down about 40% this year. If the Jaguars win their last games, prices only go up: buy once the date is set.",
+    "Arrive by river taxi at least once in your life.",
+    "Wild Card kickoff times are set by the NFL about a week ahead. Plan around 1 PM, then adjust.",
+    "Clear-bag policy applies. Leave the backpack at the Airbnb.",
+    "DUUUVAL: the chant you'll hear all day. Learn it."
+  ]
+}

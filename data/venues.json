@@ -1,33 +1,37 @@
 {
-  "_note": "Seed catalog for Phase 1. Coordinates are approximate (±0.01 deg) and must be verified before the weather engine samples model grids at them. asos = nearest station used for bias correction.",
+  "_note": "Seed catalog for Phase 1. Coordinates are approximate (\u00b10.01 deg) and must be verified before the weather engine samples model grids at them. asos = nearest station used for bias correction.",
   "parks": [
     {
       "id": "mk",
       "name": "Magic Kingdom",
       "lat": 28.4177,
       "lon": -81.5812,
-      "asos": "KISM"
+      "asos": "KISM",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/19,62"
     },
     {
       "id": "ep",
       "name": "EPCOT",
       "lat": 28.3747,
       "lon": -81.5494,
-      "asos": "KISM"
+      "asos": "KISM",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/20,60"
     },
     {
       "id": "hs",
       "name": "Hollywood Studios",
       "lat": 28.3575,
       "lon": -81.5583,
-      "asos": "KISM"
+      "asos": "KISM",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/20,60"
     },
     {
       "id": "ak",
       "name": "Animal Kingdom",
       "lat": 28.3553,
       "lon": -81.5901,
-      "asos": "KISM"
+      "asos": "KISM",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/19,59"
     },
     {
       "id": "ds",
@@ -35,7 +39,8 @@
       "lat": 28.3706,
       "lon": -81.5194,
       "asos": "KISM",
-      "type": "shopping"
+      "type": "shopping",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/21,60"
     }
   ],
   "resorts": {
@@ -81,7 +86,8 @@
       "lat": 28.411,
       "lon": -81.569,
       "note": "Arnold Palmer Group redesign 2013",
-      "website": "https://www.golfwdw.com/courses/disneys-palm-golf-course"
+      "website": "https://www.golfwdw.com/courses/disneys-palm-golf-course",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/19,62"
     },
     {
       "id": "magnolia",
@@ -90,7 +96,8 @@
       "lat": 28.412,
       "lon": -81.565,
       "note": "7,505 yd; Grumpy's Gauntlet holes 14-17 reworked; verify hole count during renovation",
-      "website": "https://www.golfwdw.com/courses/disneys-magnolia-golf-course"
+      "website": "https://www.golfwdw.com/courses/disneys-magnolia-golf-course",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/19,62"
     },
     {
       "id": "lbv",
@@ -99,7 +106,8 @@
       "lat": 28.379,
       "lon": -81.509,
       "note": "6,718 yd",
-      "website": "https://www.golfwdw.com/courses/disneys-lake-buena-vista-golf-course"
+      "website": "https://www.golfwdw.com/courses/disneys-lake-buena-vista-golf-course",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/22,61"
     },
     {
       "id": "oaktrail",
@@ -107,7 +115,8 @@
       "tier": "on-property",
       "lat": 28.41,
       "lon": -81.57,
-      "website": "https://www.golfwdw.com/courses/disneys-oak-trail-golf-course"
+      "website": "https://www.golfwdw.com/courses/disneys-oak-trail-golf-course",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/19,62"
     },
     {
       "id": "tranquilo",
@@ -116,7 +125,8 @@
       "lat": 28.404,
       "lon": -81.56,
       "note": "Tom Fazio",
-      "website": "https://www.fourseasons.com/orlando/golf/"
+      "website": "https://www.fourseasons.com/orlando/golf/",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/20,62"
     },
     {
       "id": "bonnet",
@@ -125,7 +135,8 @@
       "lat": 28.353,
       "lon": -81.53,
       "note": "Rees Jones",
-      "website": "https://www.waldorfastoriaorlando.com/golf/golf-club"
+      "website": "https://www.waldorfastoriaorlando.com/golf/golf-club",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/21,60"
     },
     {
       "id": "celebration",
@@ -134,7 +145,8 @@
       "lat": 28.3155,
       "lon": -81.5425,
       "note": "RTJ Sr. & Jr.",
-      "website": "https://celebrationgolf.com"
+      "website": "https://celebrationgolf.com",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/21,58"
     },
     {
       "id": "grandelakes",
@@ -143,7 +155,8 @@
       "lat": 28.405,
       "lon": -81.43,
       "website": "https://ritzcarlton.com/en/hotels/mcorz-the-ritz-carlton-orlando-grande-lakes/golf",
-      "preview": "reviews"
+      "preview": "reviews",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/25,62"
     },
     {
       "id": "bayhill",
@@ -152,7 +165,8 @@
       "lat": 28.4603,
       "lon": -81.5075,
       "note": "Arnold Palmer Invitational host; access via lodge stay",
-      "website": "https://www.bayhill.com/"
+      "website": "https://www.bayhill.com/",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/21,64"
     },
     {
       "id": "ocn",
@@ -160,7 +174,8 @@
       "tier": "bucket-list",
       "lat": 28.51,
       "lon": -81.645,
-      "website": "https://www.ocngolf.com/"
+      "website": "https://www.ocngolf.com/",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/16,66"
     },
     {
       "id": "reunion",
@@ -168,7 +183,8 @@
       "tier": "bucket-list",
       "lat": 28.27,
       "lon": -81.595,
-      "website": "https://www.reunionresort.com/golf"
+      "website": "https://www.reunionresort.com/golf",
+      "nws_grid": "https://api.weather.gov/gridpoints/MLB/19,56"
     }
   ],
   "addons": {
@@ -179,7 +195,8 @@
         "lat": 30.3239,
         "lon": -81.6373,
         "asos": "KJAX",
-        "drive_from_wdw_hr": 2.5
+        "drive_from_wdw_hr": 2.5,
+        "nws_grid": "https://api.weather.gov/gridpoints/JAX/66,64"
       }
     ]
   },
