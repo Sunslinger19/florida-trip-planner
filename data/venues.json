@@ -81,7 +81,7 @@
       "lat": 28.411,
       "lon": -81.569,
       "note": "Arnold Palmer Group redesign 2013",
-      "website": "https://disneyworld.disney.go.com/recreation/golf/palm-golf-course/"
+      "website": "https://www.golfwdw.com/courses/disneys-palm-golf-course"
     },
     {
       "id": "magnolia",
@@ -90,7 +90,7 @@
       "lat": 28.412,
       "lon": -81.565,
       "note": "7,505 yd; Grumpy's Gauntlet holes 14-17 reworked; verify hole count during renovation",
-      "website": "https://disneyworld.disney.go.com/recreation/golf/magnolia-golf-course/"
+      "website": "https://www.golfwdw.com/courses/disneys-magnolia-golf-course"
     },
     {
       "id": "lbv",
@@ -99,7 +99,7 @@
       "lat": 28.379,
       "lon": -81.509,
       "note": "6,718 yd",
-      "website": "https://disneyworld.disney.go.com/recreation/golf/lake-buena-vista-golf-course/"
+      "website": "https://www.golfwdw.com/courses/disneys-lake-buena-vista-golf-course"
     },
     {
       "id": "oaktrail",
@@ -107,7 +107,7 @@
       "tier": "on-property",
       "lat": 28.41,
       "lon": -81.57,
-      "website": "https://disneyworld.disney.go.com/recreation/golf/oak-trail-golf-course/"
+      "website": "https://www.golfwdw.com/courses/disneys-oak-trail-golf-course"
     },
     {
       "id": "tranquilo",
