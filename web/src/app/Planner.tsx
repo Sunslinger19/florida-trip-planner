@@ -8,7 +8,8 @@ import GolfTab from "./GolfTab";
 import { encodeTrip } from "@/lib/share";
 import { localParts } from "@/lib/scheduler";
 import { buildPlan } from "@/lib/scheduler";
-import type { Catalog, GolfReviews, Tolerance, TripInput, Waits, Weather } from "@/lib/types";
+import { guestsOnly } from "@/lib/types";
+import type { Catalog, GolfExtras, GolfReviews, Tolerance, TripInput, Waits, Weather } from "@/lib/types";
 import s from "./page.module.css";
 
 const KEY = "ftp.trip.v1";
@@ -32,7 +33,7 @@ const fmtDate = (d: string) =>
 
 const REFRESH_MIN = 15;
 
-export default function Planner({ catalog, weather, waits, reviews, shared }: { catalog: Catalog; weather: Weather; waits: Waits; reviews: GolfReviews; shared?: TripInput }) {
+export default function Planner({ catalog, weather, waits, reviews, extras, shared }: { catalog: Catalog; weather: Weather; waits: Waits; reviews: GolfReviews; extras: GolfExtras; shared?: TripInput }) {
   const [tab, setTab] = useState<"plan" | "golf">("plan");
   const [trip, setTrip] = useState<TripInput>(shared ? { ...DEFAULT, ...shared } : DEFAULT);
   const [loaded, setLoaded] = useState(false);
@@ -89,7 +90,7 @@ export default function Planner({ catalog, weather, waits, reviews, shared }: { 
         <button className={tab === "golf" ? s.active : undefined} onClick={() => setTab("golf")}>Golf</button>
       </nav>
 
-      {tab === "golf" && <GolfTab catalog={catalog} reviews={reviews} trip={trip} weather={weather} />}
+      {tab === "golf" && <GolfTab catalog={catalog} reviews={reviews} extras={extras} trip={trip} weather={weather} />}
 
       {tab === "plan" && !shared && <section className={s.form}>
         <label>Arrive <input type="date" value={trip.start} onChange={(e) => set("start", e.target.value)} /></label>
@@ -140,6 +141,7 @@ export default function Planner({ catalog, weather, waits, reviews, shared }: { 
             <label key={g.id} className={s.check}>
               <input type="checkbox" checked={trip.golfCourses.includes(g.id)} onChange={() => set("golfCourses", toggle(trip.golfCourses, g.id))} />{" "}
               <GolfLink course={g} /> <span className={s.tier}>{g.tier}</span>
+              {guestsOnly(extras.courses[g.id]) && <span className={s.warnTag}>guests only</span>}
             </label>
           ))}
         </fieldset>
@@ -174,6 +176,7 @@ export default function Planner({ catalog, weather, waits, reviews, shared }: { 
                   </strong>
                   {b.feels && <div className={s.meta}>Feels like {b.feels[0]}–{b.feels[1]}°F · storm risk {b.stormPeak}%</div>}
                   {b.notes.map((n) => <div key={n} className={s.note}>{n}</div>)}
+                  {guestsOnly(extras.courses[b.venue]) && <div className={s.note}>Access: {extras.courses[b.venue].access}</div>}
                   {now?.date === d.date && waits.parks[b.venue]?.length ? (
                     <div className={s.meta}>
                       Longest waits now:{" "}

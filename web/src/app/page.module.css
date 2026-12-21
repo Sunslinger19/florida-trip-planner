@@ -42,3 +42,9 @@
 .proscons ul { margin: 0; padding-left: 18px; font-size: 14px; }
 @media (max-width: 520px) { .proscons { grid-template-columns: 1fr; } }
 @media (prefers-color-scheme: dark) { .card { background: #18181b; border-color: #333; } .thumbEmpty { background: #27272a; } .golflink { color: #60a5fa; } }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 14px; margin: 8px 0; }
+.facts dt { color: #666; }
+.facts dd { margin: 0; }
+.warn { color: #b45309; font-weight: 600; }
+.warnTag { font-size: 11px; color: #b45309; border: 1px solid #f59e0b; border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+.takeaways { margin: 0; padding-left: 18px; font-size: 14px; }

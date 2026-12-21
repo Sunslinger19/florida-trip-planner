@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import type { Catalog, GolfReviews, Waits, Weather } from "./types";
+import type { Catalog, GolfExtras, GolfReviews, Waits, Weather } from "./types";
 
 // Data lives at the repo root (../data), written by worker/weather.py.
 const DATA = path.join(process.cwd(), "..", "data");
@@ -17,3 +17,4 @@ export const loadCatalog = () => load<Catalog>("venues.json", { parks: [], golf:
 export const loadWeather = () => load<Weather>("weather/latest.json", { generated: "never", source: "none", venues: {} });
 export const loadWaits = () => load<Waits>("waits/latest.json", { generated: "never", source: "none", parks: {} });
 export const loadReviews = () => load<GolfReviews>("golf_reviews.json", { _retrieved: "never", courses: {} });
+export const loadExtras = () => load<GolfExtras>("golf_extra.json", { courses: {} });

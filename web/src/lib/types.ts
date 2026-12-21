@@ -68,3 +68,18 @@ export type CourseReview = {
 export type GolfReviews = { _retrieved: string; courses: Record<string, CourseReview> };
 
 export type Preview = { url: string; domain: string; title: string | null; image: string | null };
+
+export type CourseExtra = {
+  other_ratings: { source: string; rating: number; reviews: number | null; url: string }[];
+  jan_fee_usd: number | [number, number] | null;
+  fee_note: string | null;
+  access: string | null;
+  takeaways: string[];
+  sources: string[];
+  retrieved: string;
+};
+
+export type GolfExtras = { courses: Record<string, CourseExtra> };
+
+/** True when a course is limited to resort guests or members. */
+export const guestsOnly = (x?: CourseExtra) => !!x?.access && /\bonly\b/i.test(x.access) && !/^public/i.test(x.access);

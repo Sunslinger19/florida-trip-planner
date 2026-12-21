@@ -1,0 +1,291 @@
+{
+  "_note": "Researched 2026-12-20: other review-site ratings (from search listings; Tripadvisor and Yelp block page reads), January fees, access rules, and paraphrased reviewer takeaways (no verbatim review text). Fees change; confirm when booking.",
+  "courses": {
+    "palm": {
+      "other_ratings": [
+        {
+          "source": "Tripadvisor",
+          "rating": 4.0,
+          "reviews": 101,
+          "url": "https://www.tripadvisor.com/Attraction_Review-g34515-d207514-Reviews-Disney_s_Palm_Golf_Course-Orlando_Florida.html"
+        },
+        {
+          "source": "Yelp",
+          "rating": 3.3,
+          "reviews": 24,
+          "url": "https://www.yelp.com/biz/disneys-palm-golf-course-lake-buena-vista-2"
+        }
+      ],
+      "jan_fee_usd": null,
+      "fee_note": "Dynamic pricing; morning rates not published. Twilight 45-60% off; Sunset 9 $65-75 with cart (Jan 8-Feb 11). +6.5% tax.",
+      "access": "Public; book up to 90 days out (golfwdw.com or 407-939-4653).",
+      "takeaways": [
+        "A fair but tough layout with lots of water. Fairways were well kept and greens decent; the reviewer would return.",
+        "Good value on a GolfNow deal and a likable layout, but rain left holes soggy and four were cart-path-only.",
+        "Waterlogged turf and a price that felt unjustified; the reviewer advised skipping it."
+      ],
+      "sources": [
+        "https://www.golfwdw.com/courses/disneys-palm-golf-course",
+        "https://www.golfwdw.com/courses/golf-rates",
+        "https://www.golfpass.com/travel-advisor/courses/15849-disneys-palm-golf-course",
+        "https://www.tripadvisor.com/Attraction_Review-g34515-d207514-Reviews-Disney_s_Palm_Golf_Course-Orlando_Florida.html"
+      ],
+      "retrieved": "2026-12-20"
+    },
+    "magnolia": {
+      "other_ratings": [
+        {
+          "source": "Tripadvisor",
+          "rating": 3.9,
+          "reviews": 185,
+          "url": "https://www.tripadvisor.com/Attraction_Review-g34515-d108682-Reviews-Disney_s_Magnolia_Golf_Course-Orlando_Florida.html"
+        },
+        {
+          "source": "Yelp",
+          "rating": 3.6,
+          "reviews": 54,
+          "url": "https://www.yelp.com/biz/disneys-magnolia-golf-course-bay-lake-2"
+        }
+      ],
+      "jan_fee_usd": null,
+      "fee_note": "Dynamic pricing; morning rates not published. Twilight 45-60% off; Sunset 9 $65-75 with cart (Jan 8-Feb 11). +6.5% tax.",
+      "access": "Public; book up to 90 days out. Overseed closure ends Dec 24, 2026.",
+      "takeaways": [
+        "A first-timer found it in good shape with cheap rental clubs, though the front nine dragged until a marshal stepped in.",
+        "Very slow, with waits on every tee; the marshal didn't act when the group behind hit into them.",
+        "Disney-level service throughout; some holes were cart-path-only to protect the turf."
+      ],
+      "sources": [
+        "https://www.golfwdw.com/courses/disneys-magnolia-golf-course",
+        "https://www.golfwdw.com/courses/golf-rates",
+        "https://www.golfpass.com/travel-advisor/courses/15847-disneys-magnolia-golf-course",
+        "https://www.tripadvisor.com/Attraction_Review-g34515-d108682-Reviews-Disney_s_Magnolia_Golf_Course-Orlando_Florida.html"
+      ],
+      "retrieved": "2026-12-20"
+    },
+    "lbv": {
+      "other_ratings": [
+        {
+          "source": "Tripadvisor",
+          "rating": 3.8,
+          "reviews": 180,
+          "url": "https://www.tripadvisor.com/Attraction_Review-g34515-d207516-Reviews-Disney_s_Lake_Buena_Vista_Golf_Course-Orlando_Florida.html"
+        }
+      ],
+      "jan_fee_usd": null,
+      "fee_note": "Dynamic pricing; reviewers cite $200+ at peak. Twilight 45-60% off; Sunset 9 $65-75 with cart (Jan 8-Feb 11).",
+      "access": "Public; reopened Nov 9, 2026 after greens rebuild.",
+      "takeaways": [
+        "Just after the renovation: soggy fairways, slow patchy greens and a five-hour round. The reviewer wouldn't return.",
+        "Liked the layout and overall condition, but the new greens were rock-firm and hard to hold for the price.",
+        "Good layout and friendly staff, but a slow pace and marshals who seemed unsure of their job."
+      ],
+      "sources": [
+        "https://www.golfwdw.com/courses/disneys-lake-buena-vista-golf-course",
+        "https://www.golfpass.com/travel-advisor/courses/15850-disneys-lake-buena-vista-golf-course",
+        "https://www.tripadvisor.com/Attraction_Review-g34515-d207516-Reviews-Disney_s_Lake_Buena_Vista_Golf_Course-Orlando_Florida.html",
+        "https://www.wdwmagic.com/recreation/lake-buena-vista/news/07apr2026-disneys-lake-buena-vista-golf-course-closing-for-major-2026-overhaul.htm"
+      ],
+      "retrieved": "2026-12-20"
+    },
+    "oaktrail": {
+      "other_ratings": [
+        {
+          "source": "Tripadvisor",
+          "rating": 3.8,
+          "reviews": 85,
+          "url": "https://www.tripadvisor.com/Attraction_Review-g34515-d207515-Reviews-Disney_s_Oak_Trail_Golf_Course-Orlando_Florida.html"
+        },
+        {
+          "source": "Yelp",
+          "rating": 3.2,
+          "reviews": 17,
+          "url": "https://www.yelp.com/biz/disneys-oak-trail-golf-course-lake-buena-vista-2"
+        }
+      ],
+      "jan_fee_usd": null,
+      "fee_note": "9-hole fee not published (dynamic). Pull cart $9.",
+      "access": "Public; walking only, 9 holes.",
+      "takeaways": [
+        "Friendly staff, very good condition and an unhurried pace.",
+        "Standing water made it nearly unplayable that day. A fun layout, but the greens need a rebuild and it felt overpriced.",
+        "An enjoyable round, but a long-broken restroom seemed beneath Disney standards."
+      ],
+      "sources": [
+        "https://www.golfwdw.com/courses/disneys-oak-trail-golf-course",
+        "https://www.golfwdw.com/courses/golf-rates",
+        "https://www.golfpass.com/travel-advisor/courses/2149-disneys-oak-trail-golf-course",
+        "https://www.tripadvisor.com/Attraction_Review-g34515-d207515-Reviews-Disney_s_Oak_Trail_Golf_Course-Orlando_Florida.html"
+      ],
+      "retrieved": "2026-12-20"
+    },
+    "tranquilo": {
+      "other_ratings": [
+        {
+          "source": "Tripadvisor",
+          "rating": 4.6,
+          "reviews": 49,
+          "url": "https://www.tripadvisor.com/Attraction_Review-g34515-d8532454-Reviews-Tranquilo_Golf_Course-Orlando_Florida.html"
+        }
+      ],
+      "jan_fee_usd": null,
+      "fee_note": "No published rate; resort guests only.",
+      "access": "Four Seasons resort guests and club members only (concierge 407-313-7777).",
+      "takeaways": [
+        "A group of seven called it the best course they had played, in excellent shape throughout.",
+        "Staff and practice area impressed, but the course felt overgrown and poor value at a $159 twilight rate.",
+        "A recent reviewer felt it was overpriced compared with other Orlando-area courses."
+      ],
+      "sources": [
+        "https://www.golfpass.com/travel-advisor/courses/15846-tranquilo-golf-club-at-four-seasons-resort-orlando",
+        "https://www.tripadvisor.com/Attraction_Review-g34515-d8532454-Reviews-Tranquilo_Golf_Course-Orlando_Florida.html",
+        "https://www.fourseasons.com/orlando/golf"
+      ],
+      "retrieved": "2026-12-20"
+    },
+    "bonnet": {
+      "other_ratings": [
+        {
+          "source": "Tripadvisor",
+          "rating": 4.5,
+          "reviews": 140,
+          "url": "https://www.tripadvisor.com/Attraction_Review-g34515-d3376247-Reviews-Waldorf_Astoria_Golf_Club-Orlando_Florida.html"
+        }
+      ],
+      "jan_fee_usd": [
+        155,
+        200
+      ],
+      "fee_note": "Listed $175+; reviewers report $155-200 in peak season.",
+      "access": "Public; book online or GolfNow (pro shop 407-597-3782).",
+      "takeaways": [
+        "The course looked superb but played slow on overseeded greens, and felt like poor value near $200.",
+        "After flooding only nine holes were open ($90) with soggy fairways; the reviewer wanted lower fees for those conditions.",
+        "Staff, amenities and range were very good, but the round took over five and a half hours with groups stacking on tees."
+      ],
+      "sources": [
+        "https://www.waldorfastoriaorlando.com/golf/golf-club",
+        "https://www.waldorfastoriaorlando.com/golf/golf-club/scheduled-golf-course-maintenance",
+        "https://www.golfpass.com/travel-advisor/courses/25746-waldorf-astoria-golf-club",
+        "https://www.tripadvisor.com/Attraction_Review-g34515-d3376247-Reviews-Waldorf_Astoria_Golf_Club-Orlando_Florida.html"
+      ],
+      "retrieved": "2026-12-20"
+    },
+    "celebration": {
+      "other_ratings": [
+        {
+          "source": "Tripadvisor",
+          "rating": 4.3,
+          "reviews": null,
+          "url": "https://www.tripadvisor.com/Attraction_Review-g34127-d213965-Reviews-Celebration_Golf_Club-Celebration_Orlando_Florida.html"
+        }
+      ],
+      "jan_fee_usd": [
+        59,
+        125
+      ],
+      "fee_note": "From $59; GolfNow deals $63-125 with cart.",
+      "access": "Public; book online.",
+      "takeaways": [
+        "The round dragged to about five and a half hours, marshals had little effect, and the greens were poor.",
+        "Rain made it play long, but the greens held up well and staff kept groups moving.",
+        "An enjoyable, challenging layout, but wet, poorly drained and slow at over five hours."
+      ],
+      "sources": [
+        "https://www.celebrationgolf.com/",
+        "https://www.golfpass.com/travel-advisor/courses/15824-celebration-golf-club",
+        "https://www.tripadvisor.com/Attraction_Review-g34127-d213965-Reviews-Celebration_Golf_Club-Celebration_Orlando_Florida.html"
+      ],
+      "retrieved": "2026-12-20"
+    },
+    "grandelakes": {
+      "other_ratings": [
+        {
+          "source": "Tripadvisor",
+          "rating": 4.4,
+          "reviews": 128,
+          "url": "https://www.tripadvisor.com/Attraction_Review-g34515-d611922-Reviews-The_Ritz_Carlton_Golf_Club_Orlando_Grande_Lakes-Orlando_Florida.html"
+        }
+      ],
+      "jan_fee_usd": [
+        195,
+        200
+      ],
+      "fee_note": "No official rate; reviewers cited ~$195-200 (2024), caddie extra.",
+      "access": "Online tee times; public vs guest access not stated. Regrassed, reopened Nov 1, 2026.",
+      "takeaways": [
+        "A caddie's green reads noticeably improved the reviewer's score; a strong part of the experience.",
+        "Liked the layout and service, but conditions did not justify a roughly $200 green fee.",
+        "Overwatered, cart-path-only, and a morning caddie charge that wasn't mentioned when booking."
+      ],
+      "sources": [
+        "https://ritzcarlton.com/en/hotels/mcorz-the-ritz-carlton-orlando-grande-lakes/golf",
+        "https://www.firstcallgolf.com/industry-news/release/2026-10-07/where-golf-connects-family",
+        "https://www.golfpass.com/travel-advisor/courses/16160-the-ritz-carlton-golf-club-orlando-grande-lakes",
+        "https://www.tripadvisor.com/Attraction_Review-g34515-d611922-Reviews-The_Ritz_Carlton_Golf_Club_Orlando_Grande_Lakes-Orlando_Florida.html"
+      ],
+      "retrieved": "2026-12-20"
+    },
+    "bayhill": {
+      "other_ratings": [],
+      "jan_fee_usd": [
+        350,
+        475
+      ],
+      "fee_note": "Per round on top of the Lodge stay; mandatory forecaddie ~$30-40/player + tip.",
+      "access": "Bay Hill Lodge guests and members' guests only.",
+      "takeaways": [
+        "Loved the Palmer-themed setting, practice facility and staff, but expected the course to be in better shape.",
+        "Worth it for the atmosphere and famous holes; the design is solid rather than spectacular, and the lodge and short-game area stood out.",
+        "The course itself was fine, but the staff felt cold and the cost was hard to justify."
+      ],
+      "sources": [
+        "https://www.bayhill.com/golf",
+        "https://www.golfpass.com/travel-advisor/courses/15870-bay-hill-club-lodge-championship-course",
+        "https://www.golfmonthly.com/travel/usa/how-can-i-play-bay-hill",
+        "https://thegolfnewsnet.com/ryan_ballengee/2026/03/07/how-much-does-it-cost-to-play-golf-at-arnold-palmers-bay-hill-club-and-lodge-2026-green-fees-131770/"
+      ],
+      "retrieved": "2026-12-20"
+    },
+    "ocn": {
+      "other_ratings": [],
+      "jan_fee_usd": [
+        94,
+        111
+      ],
+      "fee_note": "GolfNow deals late Dec 2026, cart included; January peak may be higher.",
+      "access": "Public; no stay needed (407-656-2626 or GolfNow).",
+      "takeaways": [
+        "The fresh overseed was in excellent shape, though the round dragged a bit.",
+        "Great conditions and helpful staff, but no ranger in sight, so play was slow.",
+        "An early tee time moved quickly on great turf, even with the front nine cart-path-only after overnight rain."
+      ],
+      "sources": [
+        "https://www.ocngolf.com/panther-lake/",
+        "https://www.golfpass.com/travel-advisor/courses/15280-panther-lake-at-orange-county-national",
+        "https://www.golfpass.com/travel-advisor/resorts/florida/orange-county-national-golf-center-and-lodge/"
+      ],
+      "retrieved": "2026-12-20"
+    },
+    "reunion": {
+      "other_ratings": [],
+      "jan_fee_usd": [
+        100,
+        170
+      ],
+      "fee_note": "Reviewer reports: Palmer ~$100, Nicklaus ~$170. No official rates.",
+      "access": "Reunion-managed or partner rental guests and members only (407-396-3199).",
+      "takeaways": [
+        "Nicklaus was in great shape and nearly empty; on points it felt like a steal.",
+        "Watson had fast, true greens and a good practice area, and a single finished in under three hours.",
+        "Palmer had excellent staff and a decent pace, but conditions were only okay."
+      ],
+      "sources": [
+        "https://www.reunionresort.com/golf/",
+        "https://www.reunionresort.com/faq",
+        "https://www.golfpass.com/travel-advisor/resorts/florida/reunion-resort-golf-club/"
+      ],
+      "retrieved": "2026-12-20"
+    }
+  }
+}
