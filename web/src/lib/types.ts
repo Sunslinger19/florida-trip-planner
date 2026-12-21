@@ -14,7 +14,7 @@ export type Weather = {
   venues: Record<string, { name: string; hours: Hour[] }>;
 };
 
-export type Venue = { id: string; name: string; lat: number; lon: number; tier?: string; note?: string; website?: string };
+export type Venue = { id: string; name: string; lat: number; lon: number; tier?: string; note?: string; website?: string; preview?: "reviews" };
 
 export type Catalog = {
   parks: Venue[];

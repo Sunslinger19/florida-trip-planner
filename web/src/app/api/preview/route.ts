@@ -3,7 +3,8 @@ import { loadCatalog, loadReviews } from "@/lib/data";
 import type { Preview } from "@/lib/types";
 
 // Link preview for a catalog golf course: the course website's og:image and title.
-// Falls back to the course's GolfPass page image when the site blocks automated fetches.
+// Falls back to the course's GolfPass page image when the site blocks automated fetches
+// or only offers a logo.
 // Only catalog URLs are fetched (never arbitrary ones), and results are cached for a day.
 const cache = new Map<string, { at: number; data: Preview }>();
 const DAY = 24 * 3600 * 1000;
@@ -52,7 +53,9 @@ export async function GET(req: NextRequest) {
   const url = course.website;
   const first = await scrape(url);
   const title = first.title;
-  let image = first.image;
+  // A site logo is not a course photo; some sites' og:image shows the hotel, not the course
+  // (catalog preview: "reviews" forces the GolfPass photo).
+  let image = course.preview === "reviews" || (first.image && /logo/i.test(first.image)) ? null : first.image;
   if (!image) {
     const reviewsUrl = (await loadReviews()).courses[id]?.reviews_url;
     if (reviewsUrl) image = (await scrape(reviewsUrl)).image;
