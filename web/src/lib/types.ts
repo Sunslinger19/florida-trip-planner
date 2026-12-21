@@ -14,7 +14,7 @@ export type Weather = {
   venues: Record<string, { name: string; hours: Hour[] }>;
 };
 
-export type Venue = { id: string; name: string; lat: number; lon: number; tier?: string; note?: string };
+export type Venue = { id: string; name: string; lat: number; lon: number; tier?: string; note?: string; website?: string };
 
 export type Catalog = {
   parks: Venue[];
@@ -55,3 +55,16 @@ export type Waits = {
   source: string;
   parks: Record<string, { name: string; wait: number | null; open: boolean }[]>;
 };
+
+export type CourseReview = {
+  reviews_url: string;
+  rating: number;
+  reviews: number;
+  recommend_pct: number;
+  pros: string[];
+  cons: string[];
+};
+
+export type GolfReviews = { _retrieved: string; courses: Record<string, CourseReview> };
+
+export type Preview = { url: string; domain: string; title: string | null; image: string | null };

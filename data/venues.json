@@ -1,35 +1,185 @@
 {
   "_note": "Seed catalog for Phase 1. Coordinates are approximate (±0.01 deg) and must be verified before the weather engine samples model grids at them. asos = nearest station used for bias correction.",
   "parks": [
-    {"id": "mk",  "name": "Magic Kingdom",          "lat": 28.4177, "lon": -81.5812, "asos": "KISM"},
-    {"id": "ep",  "name": "EPCOT",                  "lat": 28.3747, "lon": -81.5494, "asos": "KISM"},
-    {"id": "hs",  "name": "Hollywood Studios",      "lat": 28.3575, "lon": -81.5583, "asos": "KISM"},
-    {"id": "ak",  "name": "Animal Kingdom",         "lat": 28.3553, "lon": -81.5901, "asos": "KISM"},
-    {"id": "ds",  "name": "Disney Springs",         "lat": 28.3706, "lon": -81.5194, "asos": "KISM", "type": "shopping"}
+    {
+      "id": "mk",
+      "name": "Magic Kingdom",
+      "lat": 28.4177,
+      "lon": -81.5812,
+      "asos": "KISM"
+    },
+    {
+      "id": "ep",
+      "name": "EPCOT",
+      "lat": 28.3747,
+      "lon": -81.5494,
+      "asos": "KISM"
+    },
+    {
+      "id": "hs",
+      "name": "Hollywood Studios",
+      "lat": 28.3575,
+      "lon": -81.5583,
+      "asos": "KISM"
+    },
+    {
+      "id": "ak",
+      "name": "Animal Kingdom",
+      "lat": 28.3553,
+      "lon": -81.5901,
+      "asos": "KISM"
+    },
+    {
+      "id": "ds",
+      "name": "Disney Springs",
+      "lat": 28.3706,
+      "lon": -81.5194,
+      "asos": "KISM",
+      "type": "shopping"
+    }
   ],
   "resorts": {
-    "value":       ["All-Star Movies", "All-Star Music", "All-Star Sports", "Art of Animation", "Pop Century"],
-    "moderate":    ["Caribbean Beach", "Coronado Springs", "Fort Wilderness", "Port Orleans French Quarter", "Port Orleans Riverside"],
-    "deluxe":      ["Animal Kingdom Lodge", "Beach Club", "BoardWalk", "Contemporary", "Grand Floridian", "Polynesian Village", "Wilderness Lodge", "Yacht Club", "Swan", "Dolphin", "Swan Reserve"],
-    "deluxe_villa":["Old Key West", "Riviera", "Saratoga Springs"],
+    "value": [
+      "All-Star Movies",
+      "All-Star Music",
+      "All-Star Sports",
+      "Art of Animation",
+      "Pop Century"
+    ],
+    "moderate": [
+      "Caribbean Beach",
+      "Coronado Springs",
+      "Fort Wilderness",
+      "Port Orleans French Quarter",
+      "Port Orleans Riverside"
+    ],
+    "deluxe": [
+      "Animal Kingdom Lodge",
+      "Beach Club",
+      "BoardWalk",
+      "Contemporary",
+      "Grand Floridian",
+      "Polynesian Village",
+      "Wilderness Lodge",
+      "Yacht Club",
+      "Swan",
+      "Dolphin",
+      "Swan Reserve"
+    ],
+    "deluxe_villa": [
+      "Old Key West",
+      "Riviera",
+      "Saratoga Springs"
+    ],
     "_source": "https://www.resortsgal.com/links (fetched 2026-12-17); Lakeshore Lodge opens July 2027, excluded"
   },
   "golf": [
-    {"id": "palm",      "name": "Disney's Palm",                         "tier": "on-property", "lat": 28.4110, "lon": -81.5690, "note": "Arnold Palmer Group redesign 2013"},
-    {"id": "magnolia",  "name": "Disney's Magnolia",                     "tier": "on-property", "lat": 28.4120, "lon": -81.5650, "note": "7,505 yd; Grumpy's Gauntlet holes 14-17 reworked; verify hole count during renovation"},
-    {"id": "lbv",       "name": "Disney's Lake Buena Vista",             "tier": "on-property", "lat": 28.3790, "lon": -81.5090, "note": "6,718 yd"},
-    {"id": "oaktrail",  "name": "Disney's Oak Trail (9 holes, walking)", "tier": "on-property", "lat": 28.4100, "lon": -81.5700},
-    {"id": "tranquilo", "name": "Tranquilo GC at Four Seasons",          "tier": "near",        "lat": 28.4040, "lon": -81.5600, "note": "Tom Fazio"},
-    {"id": "bonnet",    "name": "Waldorf Astoria GC Bonnet Creek",        "tier": "near",        "lat": 28.3530, "lon": -81.5300, "note": "Rees Jones"},
-    {"id": "celebration","name": "Celebration Golf Club",                "tier": "near",        "lat": 28.3155, "lon": -81.5425, "note": "RTJ Sr. & Jr."},
-    {"id": "grandelakes","name": "Ritz-Carlton GC Grande Lakes",         "tier": "near",        "lat": 28.4050, "lon": -81.4300},
-    {"id": "bayhill",   "name": "Bay Hill Club & Lodge",                 "tier": "bucket-list", "lat": 28.4603, "lon": -81.5075, "note": "Arnold Palmer Invitational host; access via lodge stay"},
-    {"id": "ocn",       "name": "Orange County National (Panther Lake)", "tier": "bucket-list", "lat": 28.5100, "lon": -81.6450},
-    {"id": "reunion",   "name": "Reunion Resort (Watson/Nicklaus/Palmer)","tier": "bucket-list","lat": 28.2700, "lon": -81.5950}
+    {
+      "id": "palm",
+      "name": "Disney's Palm",
+      "tier": "on-property",
+      "lat": 28.411,
+      "lon": -81.569,
+      "note": "Arnold Palmer Group redesign 2013",
+      "website": "https://disneyworld.disney.go.com/recreation/golf/palm-golf-course/"
+    },
+    {
+      "id": "magnolia",
+      "name": "Disney's Magnolia",
+      "tier": "on-property",
+      "lat": 28.412,
+      "lon": -81.565,
+      "note": "7,505 yd; Grumpy's Gauntlet holes 14-17 reworked; verify hole count during renovation",
+      "website": "https://disneyworld.disney.go.com/recreation/golf/magnolia-golf-course/"
+    },
+    {
+      "id": "lbv",
+      "name": "Disney's Lake Buena Vista",
+      "tier": "on-property",
+      "lat": 28.379,
+      "lon": -81.509,
+      "note": "6,718 yd",
+      "website": "https://disneyworld.disney.go.com/recreation/golf/lake-buena-vista-golf-course/"
+    },
+    {
+      "id": "oaktrail",
+      "name": "Disney's Oak Trail (9 holes, walking)",
+      "tier": "on-property",
+      "lat": 28.41,
+      "lon": -81.57,
+      "website": "https://disneyworld.disney.go.com/recreation/golf/oak-trail-golf-course/"
+    },
+    {
+      "id": "tranquilo",
+      "name": "Tranquilo GC at Four Seasons",
+      "tier": "near",
+      "lat": 28.404,
+      "lon": -81.56,
+      "note": "Tom Fazio",
+      "website": "https://www.fourseasons.com/orlando/golf/"
+    },
+    {
+      "id": "bonnet",
+      "name": "Waldorf Astoria GC Bonnet Creek",
+      "tier": "near",
+      "lat": 28.353,
+      "lon": -81.53,
+      "note": "Rees Jones",
+      "website": "https://www.hilton.com/en/hotels/orlbcwa-waldorf-astoria-orlando/golf"
+    },
+    {
+      "id": "celebration",
+      "name": "Celebration Golf Club",
+      "tier": "near",
+      "lat": 28.3155,
+      "lon": -81.5425,
+      "note": "RTJ Sr. & Jr.",
+      "website": "https://celebrationgolf.com"
+    },
+    {
+      "id": "grandelakes",
+      "name": "Ritz-Carlton GC Grande Lakes",
+      "tier": "near",
+      "lat": 28.405,
+      "lon": -81.43,
+      "website": "https://www.marriott.com/en-us/hotels/mcojw-jw-marriott-orlando-grande-lakes/golf"
+    },
+    {
+      "id": "bayhill",
+      "name": "Bay Hill Club & Lodge",
+      "tier": "bucket-list",
+      "lat": 28.4603,
+      "lon": -81.5075,
+      "note": "Arnold Palmer Invitational host; access via lodge stay",
+      "website": "https://www.bayhill.com/"
+    },
+    {
+      "id": "ocn",
+      "name": "Orange County National (Panther Lake)",
+      "tier": "bucket-list",
+      "lat": 28.51,
+      "lon": -81.645,
+      "website": "https://www.ocngolf.com/"
+    },
+    {
+      "id": "reunion",
+      "name": "Reunion Resort (Watson/Nicklaus/Palmer)",
+      "tier": "bucket-list",
+      "lat": 28.27,
+      "lon": -81.595,
+      "website": "https://www.reunionresort.com/golf"
+    }
   ],
   "addons": {
     "jacksonville": [
-      {"id": "everbank", "name": "EverBank Stadium", "lat": 30.3239, "lon": -81.6373, "asos": "KJAX", "drive_from_wdw_hr": 2.5}
+      {
+        "id": "everbank",
+        "name": "EverBank Stadium",
+        "lat": 30.3239,
+        "lon": -81.6373,
+        "asos": "KJAX",
+        "drive_from_wdw_hr": 2.5
+      }
     ]
   },
   "_golf_sources": [

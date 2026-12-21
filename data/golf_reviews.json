@@ -1,0 +1,182 @@
+{
+  "_note": "Review summaries are our own paraphrase of GolfPass (Golf Advisor) course ratings and recurring review themes, read 2026-12-20. No review text is copied. Follow reviews_url for the full reviews. Refresh before each season.",
+  "_retrieved": "2026-12-20",
+  "courses": {
+    "palm": {
+      "reviews_url": "https://www.golfpass.com/travel-advisor/courses/15849-disneys-palm-golf-course",
+      "rating": 4.4,
+      "reviews": 991,
+      "recommend_pct": 90,
+      "pros": [
+        "Friendly, attentive staff (4.7 of 5)",
+        "Strong, challenging layout (4.6)",
+        "Well-kept turf, wildlife and scenery"
+      ],
+      "cons": [
+        "Value is the weakest score (4.1): pricey for some",
+        "Pace can drag (4.1)",
+        "Lots of water; wet spells mean cart-path-only"
+      ]
+    },
+    "magnolia": {
+      "reviews_url": "https://www.golfpass.com/travel-advisor/courses/15847-disneys-magnolia-golf-course",
+      "rating": 4.5,
+      "reviews": 873,
+      "recommend_pct": 91,
+      "pros": [
+        "Welcoming staff and check-in (4.8)",
+        "Well-designed championship layout (4.6), former PGA Tour host",
+        "Greens and fairways usually in good shape (4.5)"
+      ],
+      "cons": [
+        "Slowest pace of the Disney courses (4.0), 5-hour rounds reported",
+        "Green fees feel high (value 4.2)",
+        "Some worn cart paths and patchy turf; check renovation status"
+      ]
+    },
+    "lbv": {
+      "reviews_url": "https://www.golfpass.com/travel-advisor/courses/15850-disneys-lake-buena-vista-golf-course",
+      "rating": 4.0,
+      "reviews": 1170,
+      "recommend_pct": 77,
+      "pros": [
+        "Friendly staff (4.7)",
+        "Pleasant, playable layout (4.5)",
+        "Good amenities (4.3)"
+      ],
+      "cons": [
+        "Conditions are the main gripe (3.7): patchy or aerated greens",
+        "Value rated low (3.7)",
+        "Pace can be slow (4.1)"
+      ]
+    },
+    "oaktrail": {
+      "reviews_url": "https://www.golfpass.com/travel-advisor/courses/2149-disneys-oak-trail-golf-course",
+      "rating": 4.4,
+      "reviews": 320,
+      "recommend_pct": 94,
+      "pros": [
+        "Very friendly staff (4.8)",
+        "Good value for 9 holes (4.5)",
+        "Fun walking layout; quick round"
+      ],
+      "cons": [
+        "Conditions lag the 18-hole courses (4.2)",
+        "Few amenities (4.3)",
+        "Walking only, no carts"
+      ]
+    },
+    "tranquilo": {
+      "reviews_url": "https://www.golfpass.com/travel-advisor/courses/15846-tranquilo-golf-club-at-four-seasons-resort-orlando",
+      "rating": 4.6,
+      "reviews": 222,
+      "recommend_pct": 92,
+      "pros": [
+        "Excellent course condition",
+        "Top-tier practice facilities",
+        "Friendly clubhouse and pro shop staff"
+      ],
+      "cons": [
+        "Expensive (value 4.2)",
+        "Occasional upkeep dips in rainy season",
+        "A report of a cool welcome when booked via a third party"
+      ]
+    },
+    "bonnet": {
+      "reviews_url": "https://www.golfpass.com/travel-advisor/courses/25746-waldorf-astoria-golf-club",
+      "rating": 4.4,
+      "reviews": 1959,
+      "recommend_pct": 85,
+      "pros": [
+        "Very friendly staff (4.8)",
+        "Challenging Rees Jones layout (4.7)",
+        "Holds up well after rain"
+      ],
+      "cons": [
+        "Value is the weakest score (4.1)",
+        "Greens sometimes slow or grainy after top-dressing",
+        "Hole signage could be clearer"
+      ]
+    },
+    "celebration": {
+      "reviews_url": "https://www.golfpass.com/travel-advisor/courses/15824-celebration-golf-club",
+      "rating": 4.3,
+      "reviews": 3820,
+      "recommend_pct": 86,
+      "pros": [
+        "Scenic, challenging layout (4.6)",
+        "Helpful starters and staff",
+        "Good value, especially with deals"
+      ],
+      "cons": [
+        "Greens and fairways can be bumpy or patchy",
+        "Drainage: cart-path-only after heavy rain",
+        "Slow rounds and few marshals at times"
+      ]
+    },
+    "grandelakes": {
+      "reviews_url": "https://www.golfpass.com/travel-advisor/courses/16160-the-ritz-carlton-golf-club-orlando-grande-lakes",
+      "rating": 3.4,
+      "reviews": 466,
+      "recommend_pct": 97,
+      "pros": [
+        "Immaculate facilities and clubhouse",
+        "Friendly staff, with standout caddies",
+        "Pace usually fine"
+      ],
+      "cons": [
+        "Value scored very low",
+        "Recent reviews flag bumpy greens and boggy spots",
+        "Sub-scores look inconsistent with the 97% recommend rate; read recent reviews"
+      ]
+    },
+    "bayhill": {
+      "reviews_url": "https://www.golfpass.com/travel-advisor/courses/15870-bay-hill-club-lodge-championship-course",
+      "rating": 4.0,
+      "reviews": 38,
+      "recommend_pct": 97,
+      "pros": [
+        "Play Arnold Palmer's PGA Tour course",
+        "Tour-level conditions",
+        "Great 19th hole, food and atmosphere"
+      ],
+      "cons": [
+        "Expensive: fees plus lodging and caddie",
+        "Generally need to stay at the Lodge to play",
+        "Long, with lots of water and bunkers"
+      ]
+    },
+    "ocn": {
+      "reviews_url": "https://www.golfpass.com/travel-advisor/courses/15280-panther-lake-at-orange-county-national",
+      "rating": 4.3,
+      "reviews": 2510,
+      "recommend_pct": 86,
+      "pros": [
+        "Strong layout with real elevation change (4.6)",
+        "Friendly staff (4.4)",
+        "Solid conditions (4.2)"
+      ],
+      "cons": [
+        "Pace is the weakest score (4.0)",
+        "Value 4.1",
+        "Tough: bunkers, water, undulating greens"
+      ]
+    },
+    "reunion": {
+      "reviews_url": "https://www.golfpass.com/travel-advisor/courses/21853-reunion-resort-watson-course",
+      "rating": 4.4,
+      "reviews": 178,
+      "recommend_pct": 83,
+      "pros": [
+        "Challenging Tom Watson layout (4.6)",
+        "Well-kept conditions (4.5)",
+        "Good amenities"
+      ],
+      "cons": [
+        "Usually limited to resort guests, members and partner rentals",
+        "Pricey (value 4.2)",
+        "Some slow rounds and patchy greens"
+      ]
+    }
+  }
+}
