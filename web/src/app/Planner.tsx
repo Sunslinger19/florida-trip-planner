@@ -5,11 +5,12 @@ import { useRouter } from "next/navigation";
 import DayView from "./DayView";
 import GolfLink from "./GolfLink";
 import GolfTab from "./GolfTab";
+import JaguarsTab from "./JaguarsTab";
 import { encodeTrip } from "@/lib/share";
 import { localParts } from "@/lib/scheduler";
 import { buildPlan } from "@/lib/scheduler";
 import { guestsOnly } from "@/lib/types";
-import type { Catalog, GolfExtras, GolfReviews, Tolerance, TripInput, Waits, Weather } from "@/lib/types";
+import type { Catalog, GolfExtras, GolfReviews, Jaguars, Tolerance, TripInput, Waits, Weather } from "@/lib/types";
 import s from "./page.module.css";
 
 const KEY = "ftp.trip.v1";
@@ -33,8 +34,8 @@ const fmtDate = (d: string) =>
 
 const REFRESH_MIN = 15;
 
-export default function Planner({ catalog, weather, waits, reviews, extras, shared }: { catalog: Catalog; weather: Weather; waits: Waits; reviews: GolfReviews; extras: GolfExtras; shared?: TripInput }) {
-  const [tab, setTab] = useState<"plan" | "golf">("plan");
+export default function Planner({ catalog, weather, waits, reviews, extras, jaguars, shared }: { catalog: Catalog; weather: Weather; waits: Waits; reviews: GolfReviews; extras: GolfExtras; jaguars: Jaguars | null; shared?: TripInput }) {
+  const [tab, setTab] = useState<"plan" | "golf" | "jaguars">("plan");
   const [trip, setTrip] = useState<TripInput>(shared ? { ...DEFAULT, ...shared } : DEFAULT);
   const [loaded, setLoaded] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
@@ -88,7 +89,16 @@ export default function Planner({ catalog, weather, waits, reviews, extras, shar
       <nav className={s.tabs}>
         <button className={tab === "plan" ? s.active : undefined} onClick={() => setTab("plan")}>Plan</button>
         <button className={tab === "golf" ? s.active : undefined} onClick={() => setTab("golf")}>Golf</button>
+        {jaguars && <button className={tab === "jaguars" ? s.active : undefined} onClick={() => setTab("jaguars")}>Jaguars game</button>}
       </nav>
+
+      {tab === "jaguars" && jaguars && (
+        <JaguarsTab data={jaguars} trip={trip} weather={weather}
+          onAddToPlan={(date) => {
+            if (shared) return;
+            setTrip((t) => ({ ...t, jacksonville: { enabled: true, gameDate: date }, end: t.end < date ? date : t.end }));
+          }} />
+      )}
 
       {tab === "golf" && <GolfTab catalog={catalog} reviews={reviews} extras={extras} trip={trip} weather={weather} />}
 

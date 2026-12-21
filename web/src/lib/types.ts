@@ -83,3 +83,24 @@ export type GolfExtras = { courses: Record<string, CourseExtra> };
 
 /** True when a course is limited to resort guests or members. */
 export const guestsOnly = (x?: CourseExtra) => !!x?.access && /\bonly\b/i.test(x.access) && !/^public/i.test(x.access);
+
+type R = [number, number];
+export type Jaguars = {
+  status: { record: string; summary: string; as_of: string; source: string };
+  stadium: { name: string; capacity_2026: number; capacity_note: string; source: string };
+  games: { id: string; name: string; dates: string[]; default_date: string; hosted: string; get_in_usd: number; multiplier: number }[];
+  schedule_source: string;
+  ticket_source: string;
+  seats: { id: string; name: string; blurb: string; wildcard_usd: R }[];
+  seat_note: string;
+  stays: { id: string; name: string; vibe: string; drive_min: number; adr_3br: number; airbnb_query: string; best_for: string[] }[];
+  stay_note: string;
+  stay_sources: string[];
+  arrival: { id: string; name: string; cost_usd_per_car?: R | null; cost_usd_per_person?: R | null; detail: string }[];
+  arrival_source: string;
+  pregame: { name: string; where: string; why: string; vibes: string[] }[];
+  pregame_source: string;
+  drive: { from: string; miles: number; hours: R; route: string; gas_usd_round_trip: R };
+  typical_jan_weather: { high_f: number; low_f: number; note: string };
+  tips: string[];
+};
