@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import GolfLink from "./GolfLink";
+import { useContext, useState } from "react";
+import GolfLink, { PreviewsContext } from "./GolfLink";
 import { dayHours } from "@/lib/scheduler";
 import { guestsOnly } from "@/lib/types";
 import type { Catalog, GolfExtras, GolfReviews, TripInput, Weather } from "@/lib/types";
@@ -13,8 +13,26 @@ const fmtDate = (d: string) =>
 /** Pick a course and see its review summary, pros and cons, and morning weather for the trip. */
 const fee = (f: number | [number, number] | null) => (f === null ? null : Array.isArray(f) ? `$${f[0]}–${f[1]}` : `$${f}`);
 
-export default function GolfTab({ catalog, reviews, extras, trip, weather }: { catalog: Catalog; reviews: GolfReviews; extras: GolfExtras; trip: TripInput; weather: Weather }) {
+const feeMid = (f: number | [number, number] | null | undefined) => (f == null ? Infinity : Array.isArray(f) ? (f[0] + f[1]) / 2 : f);
+type Sort = "rating" | "fee" | "name";
+
+export default function GolfTab({ catalog, reviews, extras, trip, weather, onToggleCourse, readOnly }: {
+  catalog: Catalog; reviews: GolfReviews; extras: GolfExtras; trip: TripInput; weather: Weather; onToggleCourse: (id: string) => void; readOnly?: boolean;
+}) {
   const [id, setId] = useState(trip.golfCourses[0] ?? catalog.golf[0]?.id ?? "");
+  const [sort, setSort] = useState<Sort>("rating");
+  const { baked } = useContext(PreviewsContext);
+  const photo = baked.courses[id]?.image;
+  const inTrip = trip.golfCourses.includes(id);
+  const rows = [...catalog.golf].sort((a, b) =>
+    sort === "name" ? a.name.localeCompare(b.name)
+    : sort === "fee" ? feeMid(extras.courses[a.id]?.jan_fee_usd) - feeMid(extras.courses[b.id]?.jan_fee_usd)
+    : (reviews.courses[b.id]?.rating ?? 0) - (reviews.courses[a.id]?.rating ?? 0));
+  const head = (key: Sort, label: string) => (
+    <th aria-sort={sort === key ? (key === "rating" ? "descending" : "ascending") : undefined}>
+      <button type="button" className={sort === key ? s.sorted : undefined} onClick={() => setSort(key)}>{label}{sort === key ? (key === "rating" ? " ↓" : " ↑") : ""}</button>
+    </th>
+  );
   const course = catalog.golf.find((g) => g.id === id);
   const r = reviews.courses[id];
   const x = extras.courses[id];
@@ -23,18 +41,44 @@ export default function GolfTab({ catalog, reviews, extras, trip, weather }: { c
 
   return (
     <section className={s.golftab}>
-      <label>
-        Course
-        <select value={id} onChange={(e) => setId(e.target.value)}>
-          {catalog.golf.map((g) => (
-            <option key={g.id} value={g.id}>{g.name}{reviews.courses[g.id] ? ` (${reviews.courses[g.id].rating.toFixed(1)}★)` : ""}</option>
-          ))}
-        </select>
-      </label>
+      <div className={s.tableWrap}>
+        <table className={s.compare}>
+          <thead>
+            <tr>{head("name", "Course")}{head("rating", "GolfPass rating")}<th>Reviews</th>{head("fee", "January fee")}<th>Access</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((g) => {
+              const gr = reviews.courses[g.id];
+              const gx = extras.courses[g.id];
+              return (
+                <tr key={g.id} className={g.id === id ? s.sel : undefined} onClick={() => setId(g.id)}>
+                  <td><b>{g.name}</b>{trip.golfCourses.includes(g.id) && <span className={s.tag} style={{ marginLeft: 6 }}>in your trip</span>}</td>
+                  <td>{gr ? <>{gr.rating.toFixed(1)}<span className={s.bar5}><i style={{ width: `${(gr.rating / 5) * 100}%` }} /></span></> : "–"}</td>
+                  <td>{gr ? gr.reviews.toLocaleString() : "–"}</td>
+                  <td>{fee(gx?.jan_fee_usd ?? null) ?? "Not published"}</td>
+                  <td>{guestsOnly(gx) ? <span className={s.warn}>Guests or members only</span> : gx?.access ? "Open to the public" : g.tier}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className={s.attrib}>Tap a row for the full breakdown. Tap a column heading to sort.</p>
 
       {course && (
         <article className={s.day}>
-          <h2><GolfLink course={course} /> <span className={s.tag}>{course.tier}</span></h2>
+          {photo && (
+            // eslint-disable-next-line @next/next/no-img-element -- remote course photo
+            <img key={photo} src={photo} alt="" className={s.photo} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+          )}
+          <div className={s.courseHead}>
+            <h2><GolfLink course={course} /> <span className={s.tag}>{course.tier}</span></h2>
+            {!readOnly && (
+              <button type="button" className={`${s.cta} ${inTrip ? s.ctaOff : ""}`} onClick={() => onToggleCourse(id)}>
+                {inTrip ? "Remove from my trip" : "Add to my trip"}
+              </button>
+            )}
+          </div>
           {course.note && <p className={s.meta}>{course.note}</p>}
           {x && (
             <dl className={s.facts}>

@@ -1,0 +1,38 @@
+{
+  "_note": "Course photo URLs captured from each course site or its GolfPass page on 2026-12-20, so hover cards work without a server.",
+  "courses": {
+    "palm": {
+      "image": "https://golf-pass.brightspotcdn.com/dims4/default/9b060c4/2147483647/strip/true/crop/913x913+264+0/resize/1200x1200!/format/webp/quality/90/?url=https%3A%2F%2Fgolf-pass-brightspot.s3.amazonaws.com%2F63%2Faa%2F14593d8b1b2cc40d072343a52b19%2F62611.jpg"
+    },
+    "magnolia": {
+      "image": "https://golf-pass.brightspotcdn.com/dims4/default/58086ca/2147483647/strip/true/crop/833x833+304+0/resize/1200x1200!/format/webp/quality/90/?url=https%3A%2F%2Fgolf-pass-brightspot.s3.amazonaws.com%2Fe2%2F0e%2F49a4bdf27f7c5c25f6b984f29c0a%2F62603.jpg"
+    },
+    "lbv": {
+      "image": "https://golf-pass.brightspotcdn.com/dims4/default/98b5313/2147483647/strip/true/crop/616x616+412+0/resize/1200x1200!/format/webp/quality/90/?url=https%3A%2F%2Fgolf-pass-brightspot.s3.amazonaws.com%2F77%2Fae%2F00b2d432242e294cc4e945283e85%2F66280.jpg"
+    },
+    "oaktrail": {
+      "image": "https://golf-pass.brightspotcdn.com/dims4/default/509bd1e/2147483647/strip/true/crop/573x573+145+0/resize/1200x1200!/format/webp/quality/90/?url=https%3A%2F%2Fgolf-pass-brightspot.s3.amazonaws.com%2F20%2F74%2F7fc0319d662ac007991c6d3f6bbe%2F62613.jpg"
+    },
+    "tranquilo": {
+      "image": "https://golf-pass.brightspotcdn.com/dims4/default/6fabcd5/2147483647/strip/true/crop/1080x1080+180+0/resize/1200x1200!/format/webp/quality/90/?url=https%3A%2F%2Fgolf-pass-brightspot.s3.amazonaws.com%2F37%2F58%2F9976a4a835d4bf2689ff5dba0170%2F55407.jpg"
+    },
+    "bonnet": {
+      "image": "https://golf-pass.brightspotcdn.com/dims4/default/24e3a1d/2147483647/strip/true/crop/368x368+125+0/resize/1200x1200!/format/webp/quality/90/?url=https%3A%2F%2Fgolf-pass-brightspot.s3.amazonaws.com%2F2b%2F95%2F46e93ce46f8d624a7be8e66055a2%2F5848.jpg"
+    },
+    "celebration": {
+      "image": "https://www.celebrationgolf.com/wp-content/uploads/sites/8930/2023/10/8-photo-b.jpg"
+    },
+    "grandelakes": {
+      "image": "https://golf-pass.brightspotcdn.com/dims4/default/6d0d665/2147483647/strip/true/crop/518x518+0+0/resize/1200x1200!/format/webp/quality/90/?url=https%3A%2F%2Fgolf-pass-brightspot.s3.amazonaws.com%2F1e%2Fdb%2Fbc5ca37d63eccd23715b6a005b50%2F8106.jpg"
+    },
+    "bayhill": {
+      "image": "https://golf-pass.brightspotcdn.com/dims4/default/b421501/2147483647/strip/true/crop/720x720+360+0/resize/1200x1200!/format/webp/quality/90/?url=https%3A%2F%2Fgolf-pass-brightspot.s3.amazonaws.com%2Fc4%2F0d%2F00ba954d8da34fa605c8c3165eed%2F69591.jpg"
+    },
+    "ocn": {
+      "image": "https://www.ocngolf.com/wp-content/uploads/sites/8939/2026/01/golf-ball-next-to-hole-aerial-view-full-size-background-image.png"
+    },
+    "reunion": {
+      "image": "https://golf-pass.brightspotcdn.com/dims4/default/7e5ddd8/2147483647/strip/true/crop/960x960+240+0/resize/1200x1200!/format/webp/quality/90/?url=https%3A%2F%2Fgolf-pass-brightspot.s3.amazonaws.com%2F82%2F1c%2F9f6ee01b173220eb10b40d465283%2F127838.jpg"
+    }
+  }
+}

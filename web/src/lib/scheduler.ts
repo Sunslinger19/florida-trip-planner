@@ -113,10 +113,12 @@ export function buildPlan(input: TripInput, w: Weather, cat: Catalog, now?: { da
   for (let r = 0; r < input.golfRounds; r++) {
     const course = courses[r % courses.length];
     let best: { date: string; start: number; s: ReturnType<typeof scoreBlock> } | null = null;
+    let worst = -Infinity;
     for (const date of free) {
       const hrs = dayHours(w, course, date);
       for (const start of [7, 8, 9].filter((h) => h >= earliest(date))) {
         const s = scoreBlock(hrs, start, start + 5, input, 2);
+        worst = Math.max(worst, s.score);
         if (!best || s.score < best.s.score) best = { date, start, s };
       }
     }
@@ -129,7 +131,7 @@ export function buildPlan(input: TripInput, w: Weather, cat: Catalog, now?: { da
       endHour: best.start + 5,
       feels: best.s.feels,
       stormPeak: best.s.stormPeak,
-      notes: stormNotes(hrs, best.start, best.start + 5),
+      notes: [...(worst > best.s.score + 1 ? ["Picked for the best golf morning of your open days"] : []), ...stormNotes(hrs, best.start, best.start + 5)],
     });
     free.delete(best.date);
   }
@@ -137,12 +139,14 @@ export function buildPlan(input: TripInput, w: Weather, cat: Catalog, now?: { da
   // 3. Parks: each wanted park gets the free day with the lowest 9 AM–9 PM score.
   for (const park of input.parks) {
     let best: { date: string; s: ReturnType<typeof scoreBlock> } | null = null;
+    let worst = -Infinity;
     for (const date of free) {
       if (earliest(date) > 13) continue; // too late today for a park day
       const from = Math.max(9, earliest(date));
       // Score per hour so a shortened day today is not favored just for being short.
       const s = scoreBlock(dayHours(w, park, date), from, 21, input, 1);
       const perHour = { ...s, score: s.score / (21 - from) };
+      worst = Math.max(worst, perHour.score);
       if (!best || perHour.score < best.s.score) best = { date, s: perHour };
     }
     if (!best) break;
@@ -154,7 +158,7 @@ export function buildPlan(input: TripInput, w: Weather, cat: Catalog, now?: { da
       endHour: 21,
       feels: best.s.feels,
       stormPeak: best.s.stormPeak,
-      notes: stormNotes(dayHours(w, park, best.date), from, 21),
+      notes: [...(worst > best.s.score + 0.2 ? ["Picked as the best-weather open day for this park"] : []), ...stormNotes(dayHours(w, park, best.date), from, 21)],
     });
     free.delete(best.date);
   }

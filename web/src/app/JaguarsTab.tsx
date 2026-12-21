@@ -2,25 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { dayHours } from "@/lib/scheduler";
+import { BEDROOM_FACTOR, PLAYOFF_PREMIUM, bedroomsFor, fmtRange as range, jaguarsCosts, mid, money, scale, type JaxPicks, type Vibe } from "@/lib/jaguars";
 import type { Jaguars, TripInput, Weather } from "@/lib/types";
 import s from "./jaguars.module.css";
-
-type Range = [number, number];
-type Vibe = "tailgate" | "barcrawl" | "chill";
 
 const VIBES: { id: Vibe; name: string; blurb: string }[] = [
   { id: "tailgate", name: "Tailgate hard", blurb: "Grill, cooler, cornhole in the lot from open to kickoff" },
   { id: "barcrawl", name: "Brewery crawl", blurb: "Hop the Sports District breweries, walk in at the gates" },
   { id: "chill", name: "Easy and premium", blurb: "Long brunch, a cocktail, then straight to good seats" },
 ];
-const FOOD: Record<Vibe, Range> = { tailgate: [60, 100], barcrawl: [100, 170], chill: [90, 150] };
-const BEDROOM_FACTOR: Record<number, number> = { 1: 0.55, 2: 0.7, 3: 1, 4: 1.3, 5: 1.7, 6: 2.1 };
-const PLAYOFF_PREMIUM = 1.4;
-
-const money = (n: number) => `$${Math.round(n).toLocaleString()}`;
-const range = (r: Range) => (Math.round(r[0]) === Math.round(r[1]) ? money(r[0]) : `${money(r[0])}–${money(r[1])}`);
-const add = (...rs: Range[]): Range => rs.reduce<Range>((a, r) => [a[0] + r[0], a[1] + r[1]], [0, 0]);
-const scale = (r: Range, k: number): Range => [r[0] * k, r[1] * k];
 const fmtDay = (d: string, opts: Intl.DateTimeFormatOptions = { weekday: "long", month: "short", day: "numeric" }) =>
   new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { ...opts, timeZone: "UTC" });
 const shift = (d: string, n: number) => {
@@ -42,53 +32,32 @@ function Choice<T extends string | number>({ value, current, onPick, title, sub,
   );
 }
 
-export default function JaguarsTab({ data, trip, weather, onAddToPlan }: {
-  data: Jaguars; trip: TripInput; weather: Weather; onAddToPlan: (date: string) => void;
+const COST_CLASS: Record<string, string> = { Tickets: s.cTickets, Stay: s.cStay, "Food & drink": s.cFood, "Getting in": s.cGetin, Gas: s.cGas };
+
+export default function JaguarsTab({ data, trip, weather, picks, setPicks, onAddToPlan, readOnly }: {
+  data: Jaguars; trip: TripInput; weather: Weather; picks: JaxPicks; setPicks: (p: Partial<JaxPicks>) => void; onAddToPlan: (date: string) => void; readOnly?: boolean;
 }) {
-  const [gameId, setGameId] = useState(data.games[0]?.id ?? "wildcard");
+  const { gameId, date, seatId, nights, stayId, arrivalId, vibe } = picks;
   const game = data.games.find((g) => g.id === gameId) ?? data.games[0];
-  const [date, setDate] = useState(game.default_date);
-  const [seatId, setSeatId] = useState("corner");
-  const [nights, setNights] = useState(1);
-  const [stayId, setStayId] = useState("sanmarco");
-  const [arrivalId, setArrivalId] = useState("rivertaxi");
-  const [vibe, setVibe] = useState<Vibe>("barcrawl");
+  const setDate = (date: string) => setPicks({ date });
+  const setSeatId = (seatId: string) => setPicks({ seatId });
+  const setNights = (nights: number) => setPicks({ nights });
+  const setStayId = (stayId: string) => setPicks({ stayId });
+  const setArrivalId = (arrivalId: string) => setPicks({ arrivalId });
+  const setVibe = (vibe: Vibe) => setPicks({ vibe });
+  const pickGame = (id: string) => setPicks({ gameId: id, date: (data.games.find((g) => g.id === id) ?? game).default_date });
   const [added, setAdded] = useState(false);
+  const inPlan = trip.jacksonville.enabled && trip.jacksonville.gameDate === date;
 
   const people = Math.max(1, trip.travelers.length);
-  const cars = Math.ceil(people / 5);
-  const bedrooms = Math.min(6, Math.max(1, Math.ceil(people / 2)));
-  const seat = data.seats.find((x) => x.id === seatId)!;
-  const stay = data.stays.find((x) => x.id === stayId)!;
-  const arrival = data.arrival.find((x) => x.id === arrivalId)!;
-
-  const pickGame = (id: string) => {
-    setGameId(id);
-    setDate(data.games.find((g) => g.id === id)!.default_date);
-  };
+  const bedrooms = bedroomsFor(people);
+  const seat = data.seats.find((x) => x.id === seatId) ?? data.seats[0];
+  const stay = data.stays.find((x) => x.id === stayId) ?? data.stays[0];
+  const arrival = data.arrival.find((x) => x.id === arrivalId) ?? data.arrival[0];
 
   // Per-person cost ranges.
-  const costs = useMemo(() => {
-    const tickets = scale(seat.wildcard_usd, game.multiplier);
-    const nightly = stay.adr_3br * (BEDROOM_FACTOR[bedrooms] ?? 1) * PLAYOFF_PREMIUM;
-    const lodging: Range = nights ? [(nightly * 0.85 * nights) / people, (nightly * 1.15 * nights) / people] : [0, 0];
-    const getIn: Range = arrival.cost_usd_per_person
-      ? arrival.cost_usd_per_person
-      : arrival.cost_usd_per_car
-        ? scale(arrival.cost_usd_per_car, cars / people)
-        : [10, 20];
-    const gas = scale(data.drive.gas_usd_round_trip, cars / people);
-    const food = add(FOOD[vibe], scale(FOOD[vibe], nights * 0.6));
-    return [
-      { key: "Tickets", r: tickets, cls: s.cTickets },
-      { key: "Stay", r: lodging, cls: s.cStay },
-      { key: "Food & drink", r: food, cls: s.cFood },
-      { key: "Getting in", r: getIn, cls: s.cGetin },
-      { key: "Gas", r: gas, cls: s.cGas },
-    ];
-  }, [seat, game, stay, bedrooms, nights, people, arrival, cars, data.drive, vibe]);
-  const total = add(...costs.map((c) => c.r));
-  const mid = (r: Range) => (r[0] + r[1]) / 2;
+  const { lines, total } = useMemo(() => jaguarsCosts(data, picks, people), [data, picks, people]);
+  const costs = lines.map((l) => ({ ...l, cls: COST_CLASS[l.key] }));
   const totalMid = mid(total);
 
   // Game-day weather at the stadium, if the forecast reaches that far.
@@ -259,9 +228,11 @@ export default function JaguarsTab({ data, trip, weather, onAddToPlan }: {
           <ul>{data.tips.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
 
-        <button className={s.cta} type="button" onClick={() => { onAddToPlan(date); setAdded(true); }}>
-          {added ? "Added to your trip plan" : `Add ${fmtDay(date, { month: "short", day: "numeric" })} to my trip plan`}
-        </button>
+        {!readOnly && (
+          <button className={s.cta} type="button" onClick={() => { onAddToPlan(date); setAdded(true); }}>
+            {added || inPlan ? "In your trip plan and budget" : `Add ${fmtDay(date, { month: "short", day: "numeric" })} to my trip plan`}
+          </button>
+        )}
 
         <p className={s.fine}>
           Sources: <a href={data.status.source} target="_blank" rel="noopener noreferrer">standings</a> · <a href={data.stadium.source} target="_blank" rel="noopener noreferrer">stadium</a> · <a href={data.schedule_source} target="_blank" rel="noopener noreferrer">schedule</a> · <a href={data.ticket_source} target="_blank" rel="noopener noreferrer">tickets</a> · <a href={data.arrival_source} target="_blank" rel="noopener noreferrer">parking</a> · <a href={data.pregame_source} target="_blank" rel="noopener noreferrer">pregame</a>. Researched {data.status.as_of}.

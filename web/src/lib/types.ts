@@ -1,3 +1,5 @@
+import type { JaxPicks } from "./jaguars";
+
 export type Hour = {
   t: string; // UTC hour, e.g. 2026-12-17T15:00Z
   feels_f: number;
@@ -14,7 +16,7 @@ export type Weather = {
   venues: Record<string, { name: string; hours: Hour[] }>;
 };
 
-export type Venue = { id: string; name: string; lat: number; lon: number; tier?: string; note?: string; website?: string; preview?: "reviews" };
+export type Venue = { id: string; name: string; lat: number; lon: number; tier?: string; note?: string; website?: string; preview?: "reviews"; asos?: string; nws_grid?: string };
 
 export type Catalog = {
   parks: Venue[];
@@ -36,6 +38,7 @@ export type TripInput = {
   golfRounds: number;
   golfCourses: string[]; // course ids, preferred first
   jacksonville: { enabled: boolean; gameDate: string };
+  jax?: JaxPicks; // Jaguars weekend picks, saved and shared with the trip
 };
 
 export type Block = {
@@ -68,6 +71,9 @@ export type CourseReview = {
 export type GolfReviews = { _retrieved: string; courses: Record<string, CourseReview> };
 
 export type Preview = { url: string; domain: string; title: string | null; image: string | null };
+
+/** Course photos baked into the data, so hover cards need no server. */
+export type Previews = { courses: Record<string, { image: string | null }> };
 
 export type CourseExtra = {
   other_ratings: { source: string; rating: number; reviews: number | null; url: string }[];
