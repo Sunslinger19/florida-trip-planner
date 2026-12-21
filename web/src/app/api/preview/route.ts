@@ -50,7 +50,9 @@ export async function GET(req: NextRequest) {
   if (hit && Date.now() - hit.at < DAY) return NextResponse.json(hit.data);
 
   const url = course.website;
-  let { title, image } = await scrape(url);
+  const first = await scrape(url);
+  const title = first.title;
+  let image = first.image;
   if (!image) {
     const reviewsUrl = (await loadReviews()).courses[id]?.reviews_url;
     if (reviewsUrl) image = (await scrape(reviewsUrl)).image;
